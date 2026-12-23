@@ -1,6 +1,6 @@
 # ¿Qué hicimos anoche?
 
-Juego de misterio y risa para seis personas reunidas (también sirve para cuatro o cinco), cada una con su celular y un aparato más como Mesa.
+Juego de misterio y risa para seis personas reunidas (también sirve para cuatro o cinco, y para siete o más en parejas), cada una con su celular y un aparato más como Mesa.
 
 **Para jugar:** abran la página del juego en el aparato que todos van a mirar, toquen «Abrir la Mesa» y escaneen el código con los celulares. La Mesa explica todo.
 
