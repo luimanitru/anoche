@@ -82,6 +82,13 @@ svg{max-width:100%}.go .ic,.alt .ic,.listo .ic{width:24px;display:inline-block;v
 .t-marcador .rank{width:100%}.rank em{font-style:normal;background:var(--k);color:var(--am);border-radius:8px;padding:2px 8px;margin-left:8px;font-size:.7em}.ritmo{margin-bottom:10px}
 @media(max-width:760px){.t-marcador .rank em{display:block;margin:0;text-align:center}}
 .consejo{background:var(--k);color:#fff;border-radius:16px;padding:12px 20px;font-size:20px;margin:0;width:100%}.consejo b{color:var(--am)}
+/* botón principal siempre a la vista y barra compacta en pantallas bajas */
+.paso>.sig,.paso>.sgx,.paso>.sigf,.paso>.rv2{position:sticky;bottom:14px;z-index:4;box-shadow:0 0 0 4px var(--am),0 6px 18px #0004}.paso:has(+.marc)>.sig{bottom:96px}.t-voto .paso>.sig{box-shadow:0 6px 18px #0006}
+@media(min-width:761px) and (max-height:840px){.marc>div{display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 6px}.marc svg{width:30px;height:30px;flex:none;margin:0}.marc b{font-size:23px}.marc span{font-size:14px;line-height:1.1;text-align:left}.marc small{font-size:11.5px}.paso:has(+.marc)>.sig{bottom:62px}.paso{gap:13px;padding-top:12px}.paso h1{font-size:clamp(30px,4.2vw,46px)}.sig,.sigr,.sgx,.sigf,.rv2,.emx{padding:13px 24px;font-size:21px}.tema{padding:12px 20px}.tema h2{font-size:clamp(24px,2.6vw,34px)}.pasos3 li{margin:5px 0}}
+@media(max-width:760px){.paso:has(+.marc)>.sig{bottom:112px}}
+.t-lobby .paso .acts{position:sticky;bottom:0;z-index:4;background:var(--am);padding:10px 0;box-shadow:0 -10px 14px -8px #0003}
+@media(min-width:761px){.paso>.acts{position:sticky;bottom:14px;z-index:4}.paso:has(+.marc)>.acts{bottom:96px}.t-lobby .paso>.acts{bottom:0}}@media(min-width:761px) and (max-height:840px){.paso:has(+.marc)>.acts{bottom:62px}}
+.go.alt2{background:var(--am)}.t-char .paso>.acts{position:static!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body><div id="app"></div>
 <script>//---------------------------------------------------------------------
 //
@@ -2553,7 +2560,7 @@ const T={nota:'Página de libreta',pasos:'Contador de actividad',foto:'Foto recu
 
 /* ---------- MESA ---------- */
 let M,D={},reloj,resta,vivo=null,cabT;
-const J=()=>O.filter(k=>!M.ab.includes(k)),total=k=>10+Object.values(M.d).reduce((s,x)=>s+(x[k]||0),0),nomM=k=>M.n[k]||D[k]?.nom||'',nom=k=>esc(nomM(k)||PJ[k].n),nom2=k=>nomM(k)?`${nom(k)} <small>${PJ[k].n}</small>`:PJ[k].n;
+const J=()=>O.filter(k=>!M.ab.includes(k)),total=k=>10+Object.values(M.d).reduce((s,x)=>s+(x[k]||0),0),nomM=k=>M.n[k]||D[k]?.nom||M.nf?.[k]||'',nom=k=>esc(nomM(k)||PJ[k].n),nom2=k=>nomM(k)?`${nom(k)} <small>${PJ[k].n}</small>`:PJ[k].n;
 const con=k=>D[k]&&D[k].g===M.g&&Date.now()-D[k].rx<50000,suyo=k=>D[k]&&D[k].g===M.g?D[k]:null,lector=i=>J()[i%J().length];
 const TODOS=(()=>{const L=[],add=(id,t,o)=>L.push({id,t,m:1,...o});
 add('lob','lobby',{m:6,et:'Bienvenida',f:''});
@@ -2582,7 +2589,7 @@ const guarda=()=>{M.id=PASOS[M.i].id;mem.set('mesa',M);if(red.sala){red.pub('m',
 const tm=o=>{M.tm={...M.tm,...o};guarda()};
 function mesa(g){modo='mesa';try{const w=()=>modo==='mesa'&&document.visibilityState==='visible'&&navigator.wakeLock?.request('screen').catch(()=>{});w();document.addEventListener('visibilitychange',w)}catch{}
 const J0=g||{};M={g:Date.now(),sala:codigo(),i:0,n:{},ab:[],d:{},v:{},ro:{},p:0,c:0,eq:null,hc:{},t0:0,ens:null,corta:0,...J0};D={};arma(M.id);
-red.abre(M.sala,(t,o)=>{if(t[0]==='j'){o.rx=Date.now();const k=t[2],du=M.du=M.du||{},dn=M.dn=M.dn||{};if(du[k]&&du[k]!==o.id&&con(k)&&!((o.tm||0)>(dn[k]||0)))return;if(du[k]!==o.id){du[k]=o.id;dn[k]=Math.max(dn[k]||0,o.tm||0);D[k]=o;guarda()}D[k]=o;if(modo==='mesa'){vivo?.(t[2]);puntos()}}});red.cambio=()=>puntos();guarda();clearInterval(late);late=setInterval(puntos,8000);pinta()}
+red.abre(M.sala,(t,o)=>{if(t[0]==='j'){o.rx=Date.now();const k=t[2],nf=M.nf=M.nf||{};if(o.nom&&nf[k]!==o.nom&&(!M.du?.[k]||M.du[k]===o.id)){nf[k]=o.nom;mem.set('mesa',M)}const du=M.du=M.du||{},dn=M.dn=M.dn||{};if(du[k]&&du[k]!==o.id&&con(k)&&!((o.tm||0)>(dn[k]||0)))return;if(du[k]!==o.id){du[k]=o.id;dn[k]=Math.max(dn[k]||0,o.tm||0);D[k]=o;if(o.nom)nf[k]=o.nom;guarda()}D[k]=o;if(modo==='mesa'){vivo?.(t[2]);puntos()}}});red.cambio=()=>puntos();guarda();clearInterval(late);late=setInterval(puntos,8000);pinta()}
 function recupera(){const v=velo(`<h2>Recuperar la Mesa</h2><p>Si el aparato que hacía de Mesa se apagó, escriban aquí las cuatro letras que mostraba.</p><input class="cod" maxlength="4" autocomplete="off" placeholder="ABCD"><p class="err"></p><button class="go">Recuperar</button><button class="link">Volver</button>`);$('.link',v).onclick=()=>v.remove();$('.go',v).onclick=()=>{const s=limpia($('.cod',v).value);if(s.length!==4)return;$('.err',v).textContent='Buscando la partida…';const x=setTimeout(()=>{$('.err',v).textContent='No encontré esa partida. Revisen las letras y la señal.';red.abre(M.sala,red.al)},9000),al=red.al;red.abre(s,(t,o)=>{if(t==='b'&&o.M){clearTimeout(x);mesa(o.M)}});red.al0=al}}
 const puntos=()=>{$$('[data-con]').forEach(e=>e.classList.toggle('on',!!con(e.dataset.con)));const r=$('.red');if(r){const n=J().filter(con).length;r.textContent=red.vivo()?`${n} de ${J().length} conectados`:'Sin internet';r.classList.toggle('no',!red.vivo())}};
 function pinta(){clearInterval(reloj);clearTimeout(cabT);vivo=null;musica(0);const p=PASOS[M.i];if(M.tm?.i!==M.i){M.tm={i:M.i};guarda()}document.body.className='tabl t-'+p.t;$$('.velo,.corral').forEach(e=>e.remove());
